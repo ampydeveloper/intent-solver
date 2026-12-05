@@ -1,0 +1,105 @@
+================================
+PATH: lib/forge-std
+15b2df92a05d4d2f76a06653872fefb287e0e01c
+https://github.com/foundry-rs/forge-std.git
+LOCAL MODIFICATIONS:
+SUBMODULES:
+
+================================
+PATH: lib/openzeppelin-contracts
+acd4ff74de833399287ed6b31b4debf6b2b35527
+https://github.com/OpenZeppelin/openzeppelin-contracts.git
+LOCAL MODIFICATIONS:
+SUBMODULES:
+-8b1d7c2ac248c33c3506b1bff8321758943c5e11 lib/erc4626-tests
+-8f24d6b04c92975e0795b5868aa0d783251cdeaa lib/forge-std
+-c0d865508c0fee0a11b97732c5e90f9cad6b65a5 lib/halmos-cheatcodes
+
+================================
+PATH: contracts/lib/forge-std
+Not an independent Git repository
+
+================================
+PATH: contracts/lib/openzeppelin-contracts
+Not an independent Git repository
+
+================================
+PATH: contracts/lib/uniswapx
+eb7ce077036258b9510b42ad37aa920cf3aaf308
+https://github.com/Uniswap/UniswapX.git
+LOCAL MODIFICATIONS:
+SUBMODULES:
+ 87b803ae682eac9bfefecb109759c6a3e9ed6669 lib/Tribunal (v0~7)
+ c7be2a3481f9e51230880bb0949072c7e3a4da82 lib/Tribunal/lib/forge-std (v1.10.0-1-gc7be2a3)
+ 834bbc4fd366ca8bce8c532a0e3b34eca6be709c lib/Tribunal/lib/solady (v0.1.24-2-g834bbc4)
+ 3d000f938b7029867458b317264ea5d1f73dee2c lib/Tribunal/lib/the-compact (V0-613-g3d000f9)
+ 6abf66980050ab03a35b52bdab814f55001d6929 lib/Tribunal/lib/the-compact/lib/forge-std (v1.9.6-9-g6abf669)
+ cc56ad0f3439c502c246fc5cfcc3db92bb8b7219 lib/Tribunal/lib/the-compact/lib/permit2 (0x000000000022D473030F116dDEE9F6B43aC78BA3-19-gcc56ad0)
+ 3c5d52a26169876a144f7690d2f9ef0200eb0791 lib/Tribunal/lib/the-compact/lib/permit2/lib/forge-gas-snapshot (remotes/origin/update-readme-4-g3c5d52a)
+ 2c7cbfc6fbede6d7c9e6b17afe997e3fdfe22fef lib/Tribunal/lib/the-compact/lib/permit2/lib/forge-gas-snapshot/lib/forge-std (v0.1.0-69-g2c7cbfc)
+ 9310e879db8ba3ea6d5c6489a579118fd264a3f5 lib/Tribunal/lib/the-compact/lib/permit2/lib/forge-gas-snapshot/lib/forge-std/lib/ds-test (remotes/origin/windows-compat-15-g9310e87)
+ 66bf4e2c92cf507531599845e8d5a08cc2e3b5bb lib/Tribunal/lib/the-compact/lib/permit2/lib/forge-std (v1.5.6-2-g66bf4e2)
+ e282159d5170298eb2455a6c05280ab5a73a4ef0 lib/Tribunal/lib/the-compact/lib/permit2/lib/forge-std/lib/ds-test (heads/master)
+ d3ff81b37f3c773b44dcaf5fda212c7176eef0e2 lib/Tribunal/lib/the-compact/lib/permit2/lib/openzeppelin-contracts (v4.4.1-260-gd3ff81b3)
+ 8d910d876f51c3b2585c9109409d601f600e68e1 lib/Tribunal/lib/the-compact/lib/permit2/lib/solmate (v6-180-g8d910d8)
+ 9310e879db8ba3ea6d5c6489a579118fd264a3f5 lib/Tribunal/lib/the-compact/lib/permit2/lib/solmate/lib/ds-test (remotes/origin/windows-compat-15-g9310e87)
+ 4fbee81aaa714f8b5d331e3d2a02ddfb34c26b19 lib/Tribunal/lib/the-compact/lib/solady (v0.1.16)
+ 641f4fc39f6ca9b387115985a099b4dfd26135fb lib/Tribunal/lib/the-compact/lib/soledge (v0.0.4-7-g641f4fc)
+ b911c96b35aaaa45e79715e160b295d2efd56285 lib/blocknumberish (v1.0.0)
+ 60acb7aaadcce2d68e52986a0a66fe79f07d138f lib/blocknumberish/lib/forge-std (v1.9.7-3-g60acb7a)
+ 84a3981c3bf51e42ebcc0a6c327b432e05b89376 lib/calibur (v1.0.0-8-g84a3981)
+ 3c9ef104688649b7ba6ee0c788aa494783ee24f7 lib/calibur/lib/account-abstraction (v0.7.0-53-g3c9ef10)
+ 17d7b9cd6bac1ef807ccb9d5766778eed155851f lib/calibur/lib/erc20-eth (17d7b9c)
+ 3b20d60d14b343ee4f908cb8079495c07f5e8981 lib/calibur/lib/erc20-eth/lib/forge-std (v1.9.6)
+ dcdfab80f4e6cb9ac35c91610b2a2ec42689ec79 lib/calibur/lib/erc20-eth/lib/solady (v0.1.14)
+ c93f7716c9909175d45f6ef80a34a650e2d24e56 lib/calibur/lib/erc20-eth/lib/solmate (v6-204-gc93f771)
+ e282159d5170298eb2455a6c05280ab5a73a4ef0 lib/calibur/lib/erc20-eth/lib/solmate/lib/ds-test (heads/master)
+ 3b20d60d14b343ee4f908cb8079495c07f5e8981 lib/calibur/lib/forge-std (v1.9.6)
+ acd4ff74de833399287ed6b31b4debf6b2b35527 lib/calibur/lib/openzeppelin-contracts (v4.8.0-772-gacd4ff74)
+ 8b1d7c2ac248c33c3506b1bff8321758943c5e11 lib/calibur/lib/openzeppelin-contracts/lib/erc4626-tests (v0.1.0)
+ 8f24d6b04c92975e0795b5868aa0d783251cdeaa lib/calibur/lib/openzeppelin-contracts/lib/forge-std (v1.9.3)
+ c0d865508c0fee0a11b97732c5e90f9cad6b65a5 lib/calibur/lib/openzeppelin-contracts/lib/halmos-cheatcodes (c0d8655)
+ cc56ad0f3439c502c246fc5cfcc3db92bb8b7219 lib/calibur/lib/permit2 (0x000000000022D473030F116dDEE9F6B43aC78BA3-19-gcc56ad0)
+ 3c5d52a26169876a144f7690d2f9ef0200eb0791 lib/calibur/lib/permit2/lib/forge-gas-snapshot (remotes/origin/update-readme-4-g3c5d52a)
+ 2c7cbfc6fbede6d7c9e6b17afe997e3fdfe22fef lib/calibur/lib/permit2/lib/forge-gas-snapshot/lib/forge-std (v0.1.0-69-g2c7cbfc)
+ 9310e879db8ba3ea6d5c6489a579118fd264a3f5 lib/calibur/lib/permit2/lib/forge-gas-snapshot/lib/forge-std/lib/ds-test (remotes/origin/windows-compat-15-g9310e87)
+ 66bf4e2c92cf507531599845e8d5a08cc2e3b5bb lib/calibur/lib/permit2/lib/forge-std (v1.5.6-2-g66bf4e2)
+ e282159d5170298eb2455a6c05280ab5a73a4ef0 lib/calibur/lib/permit2/lib/forge-std/lib/ds-test (heads/master)
+ d3ff81b37f3c773b44dcaf5fda212c7176eef0e2 lib/calibur/lib/permit2/lib/openzeppelin-contracts (v4.4.1-260-gd3ff81b3)
+ 8d910d876f51c3b2585c9109409d601f600e68e1 lib/calibur/lib/permit2/lib/solmate (v6-180-g8d910d8)
+ 9310e879db8ba3ea6d5c6489a579118fd264a3f5 lib/calibur/lib/permit2/lib/solmate/lib/ds-test (remotes/origin/windows-compat-15-g9310e87)
+ 1eb89b9af0a09468c6ccff51ce8ed5eb520b4fb5 lib/calibur/lib/solady (v0.1.9)
+ 619f20ab0f074fef41066ee4ab24849a913263b2 lib/calibur/lib/webauthn-sol (v1.0.0)
+ 76f3f135b7b27d2aa519f265b56bfc49a2573ab5 lib/calibur/lib/webauthn-sol/lib/FreshCryptoLib (remotes/origin/feature_split_ecdsa-17-g76f3f135)
+ ae570fec082bfe1c1f45b0acca4a2b4f84d345ce lib/calibur/lib/webauthn-sol/lib/forge-std (v1.7.6)
+ e282159d5170298eb2455a6c05280ab5a73a4ef0 lib/calibur/lib/webauthn-sol/lib/forge-std/lib/ds-test (heads/master)
+ 5705e8208bc92cd82c7bcdfeac8dbc7377767d96 lib/calibur/lib/webauthn-sol/lib/openzeppelin-contracts (v4.8.0-604-g5705e820)
+ 8b1d7c2ac248c33c3506b1bff8321758943c5e11 lib/calibur/lib/webauthn-sol/lib/openzeppelin-contracts/lib/erc4626-tests (v0.1.0)
+ ae570fec082bfe1c1f45b0acca4a2b4f84d345ce lib/calibur/lib/webauthn-sol/lib/openzeppelin-contracts/lib/forge-std (v1.7.6)
+ e282159d5170298eb2455a6c05280ab5a73a4ef0 lib/calibur/lib/webauthn-sol/lib/openzeppelin-contracts/lib/forge-std/lib/ds-test (heads/master)
+ e7024bee47b1623f436ee491ca9458a6dc8abce9 lib/calibur/lib/webauthn-sol/lib/solady (v0.0.173)
+ 1de6eecf821de7fe2c908cc48d3ab3dced20717f lib/forge-std (v1.9.3-24-g1de6eec)
+ e50c24f5839db17f46991478384bfda14acfb830 lib/openzeppelin-contracts (v4.9.2)
+ 8b1d7c2ac248c33c3506b1bff8321758943c5e11 lib/openzeppelin-contracts/lib/erc4626-tests (v0.1.0)
+ c2236853aadb8e2d9909bbecdc490099519b70a4 lib/openzeppelin-contracts/lib/forge-std (v1.5.0)
+ 6da7dd8f7395f83e1fb6fa88a64ba9a030f85d4f lib/openzeppelin-contracts/lib/forge-std/lib/ds-test (remotes/origin/windows-compat-26-g6da7dd8)
+ 576f549a7351814f112edcc42f3f8472d1712673 lib/permit2 (0x000000000022D473030F116dDEE9F6B43aC78BA3-13-g576f549)
+ 3c5d52a26169876a144f7690d2f9ef0200eb0791 lib/permit2/lib/forge-gas-snapshot (remotes/origin/update-readme-4-g3c5d52a)
+ 2c7cbfc6fbede6d7c9e6b17afe997e3fdfe22fef lib/permit2/lib/forge-gas-snapshot/lib/forge-std (v0.1.0-69-g2c7cbfc)
+ 9310e879db8ba3ea6d5c6489a579118fd264a3f5 lib/permit2/lib/forge-gas-snapshot/lib/forge-std/lib/ds-test (remotes/origin/windows-compat-15-g9310e87)
+ 66bf4e2c92cf507531599845e8d5a08cc2e3b5bb lib/permit2/lib/forge-std (v1.5.6-2-g66bf4e2)
+ e282159d5170298eb2455a6c05280ab5a73a4ef0 lib/permit2/lib/forge-std/lib/ds-test (heads/master)
+ d3ff81b37f3c773b44dcaf5fda212c7176eef0e2 lib/permit2/lib/openzeppelin-contracts (v4.4.1-260-gd3ff81b3)
+ 8d910d876f51c3b2585c9109409d601f600e68e1 lib/permit2/lib/solmate (v6-180-g8d910d8)
+ 9310e879db8ba3ea6d5c6489a579118fd264a3f5 lib/permit2/lib/solmate/lib/ds-test (remotes/origin/windows-compat-15-g9310e87)
+ 0625e7e4369eb299753fcb90a3cd7ffb91e1b5bc lib/solarray (0625e7e)
+ eb980e1d4f0e8173ec27da77297ae411840c8ccb lib/solarray/lib/forge-std (v1.2.0)
+ cd98eff28324bfac652e63a239a60632a761790b lib/solarray/lib/forge-std/lib/ds-test (remotes/origin/windows-compat-17-gcd98eff)
+ 27545b09183a9852f7655535d3c56f1ca46f018d lib/solmate (v6-191-g27545b0)
+ cd98eff28324bfac652e63a239a60632a761790b lib/solmate/lib/ds-test (remotes/origin/windows-compat-17-gcd98eff)
+
+================================
+PATH: uniswapx-integration
+eb7ce077036258b9510b42ad37aa920cf3aaf308
+https://github.com/Uniswap/UniswapX.git
+LOCAL MODIFICATIONS:

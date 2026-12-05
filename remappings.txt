@@ -1,0 +1,7 @@
+@openzeppelin/contracts/=lib/openzeppelin-contracts/contracts/
+forge-std/=lib/forge-std/src/
+
+blocknumberish/=lib/uniswapx/lib/blocknumberish/
+lib/uniswapx/:blocknumberish/=lib/uniswapx/lib/blocknumberish/
+webauthn-sol/=lib/uniswapx/lib/calibur/lib/webauthn-sol/
+lib/uniswapx/lib/calibur/:webauthn-sol/=lib/uniswapx/lib/calibur/lib/webauthn-sol/

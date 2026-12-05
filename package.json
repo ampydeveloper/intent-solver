@@ -1,0 +1,49 @@
+{
+  "dependencies": {
+    "@uniswap/uniswapx-sdk": "^3.2.0",
+    "dotenv": "^18.0.10",
+    "ethers": "^6.17.0",
+    "ioredis": "^6.1.1",
+    "p-limit": "^7.3.3",
+    "pg": "^8.23.1",
+    "viem": "^0.2.1",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/pg": "^8.23.1",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "scripts": {
+    "connection": "tsx src/test-connection.ts",
+    "quotes": "tsx src/test-quotes.ts",
+    "monitor": "tsx src/monitor.ts",
+    "start": "tsx src/index.ts",
+    "orders": "tsx src/test-orders.ts",
+    "intents": "tsx src/intent-monitor.ts",
+    "typecheck": "tsc --noEmit",
+    "routing": "tsx src/test-routing.ts",
+    "advanced": "tsx src/advanced-monitor.ts",
+    "test": "vitest run --config vitest.config.ts",
+    "test:funding": "vitest run src/funding/calculator.test.ts",
+    "flashloan": "tsx src/test-flashloan.ts",
+    "test:flashloan": "forge test --match-test testFlashLoan1000USDC -vvvv",
+    "execution": "tsx src/test-execution.ts",
+    "contracts:build": "cd contracts && forge build",
+    "contracts:test": "cd contracts && forge test -vv",
+    "oracle": "tsx src/test-price-oracle.ts",
+    "settlement": "tsx src/test-settlement.ts",
+    "test:atomic": "cd contracts && forge test --match-contract AtomicIntentExecutorTest -vv",
+    "fork:check": "tsx src/test-fork.ts",
+    "fork:start": "bash scripts/start-fork.sh",
+    "fork:verify": "bash scripts/verify-protocols.sh",
+    "fork:deploy": "bash scripts/deploy-local.sh",
+    "test:fork": "cd contracts && forge test --match-contract BaseProtocolForkTest -vv",
+    "test:router-security": "cd contracts && forge test --match-contract RouterSecurityTest -vv",
+    "test:gas": "vitest run src/execution/fork-gas.test.ts",
+    "test:signed-settlement": "bash scripts/test-signed-settlement.sh",
+    "test:settlement-accounting": "vitest run src/execution/settlement-accounting.test.ts"
+  }
+}
