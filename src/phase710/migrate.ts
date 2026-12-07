@@ -1,0 +1,2 @@
+import {database} from '../phase7a/db';import {readFile} from 'node:fs/promises';
+async function main(){const p=database();try{const c=await p.connect();try{await c.query('BEGIN');await c.query('SELECT pg_advisory_xact_lock(710)');await c.query(await readFile('migrations/004_opportunities.sql','utf8'));await c.query('COMMIT');console.log('Phase 7A.10 migration ready');}catch(e){await c.query('ROLLBACK');throw e;}finally{c.release();}}finally{await p.end();}}main().catch(e=>{console.error(e.message);process.exitCode=1;});

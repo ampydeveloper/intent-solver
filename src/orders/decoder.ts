@@ -78,8 +78,7 @@ export function decodeOrder(
 
         // Resolve using the SDK's block-based model.
         const resolved = order.resolve({
-            timestamp: Number(blockTimestamp),
-            blockNumber: Number(blockNumber)
+            currentBlock: Number(blockNumber)
         });
 
         if (resolved.outputs.length === 0) {
