@@ -21,3 +21,12 @@ remappings = [
 [rpc_endpoints]
 
 base = "${BASE_RPC_URL}"
+
+
+[profile.default.fuzz]
+runs = 1000
+
+[profile.default.invariant]
+runs = 256
+depth = 64
+fail_on_revert = true

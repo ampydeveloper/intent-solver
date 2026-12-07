@@ -25,7 +25,9 @@ contract FlashLoanReceiverTest is Test {
 
     // Initialize local Base fork
     function setUp() public {
-        vm.createSelectFork(vm.envString("BASE_RPC_URL"));
+        vm.createSelectFork(vm.envString("BASE_RPC_URL"), vm.envUint("BASE_FORK_BLOCK"));
+
+        assertEq(block.chainid, 8453);
 
         assertEq(block.chainid, 8453, "Incorrect blockchain network");
 
