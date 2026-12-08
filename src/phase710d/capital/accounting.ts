@@ -1,3 +1,4 @@
+
 import {
     CAPITAL_CONFIG,
     validateCapital
@@ -6,7 +7,7 @@ import {
 export function accountCapital(
     input: bigint,
     output: bigint,
-    riskBps = CAPITAL_CONFIG.riskBps
+    riskBps: bigint = CAPITAL_CONFIG.riskBps
 ) {
 
     validateCapital(input);

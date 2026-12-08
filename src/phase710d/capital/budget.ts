@@ -1,3 +1,4 @@
+
 import {
     CAPITAL_CONFIG
 } from "./config";
@@ -13,10 +14,10 @@ export class CapitalBudget {
     private refinementAttempts = 0;
 
     constructor(
-        private readonly maximumEvaluations =
+        private readonly maximumEvaluations: number =
             CAPITAL_CONFIG.maximumEvaluations,
 
-        private readonly maximumRefinement =
+        private readonly maximumRefinement: number =
             CAPITAL_CONFIG.maximumRefinementEvaluations
     ) {
 
