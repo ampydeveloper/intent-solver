@@ -99,6 +99,8 @@
     "phase710d:scan-unified": "tsx src/phase710d/scan-unified.ts",
     "test:phase710dunifiedquotes": "vitest run --config vitest.config.mts src/phase710d/unified/quote-validation.test.ts",
     "test:phase710dfailures": "vitest run --config vitest.config.mts src/phase710d/unified/quote-failure.test.ts",
-    "test:phase710dprotected": "vitest run --config vitest.config.mts src/phase710d/unified/protected-provider.test.ts"
+    "test:phase710dprotected": "vitest run --config vitest.config.mts src/phase710d/unified/protected-provider.test.ts",
+    "phase710d:capital": "tsx src/phase710d/scan-capital.ts",
+    "test:phase710dcapital": "vitest run --config vitest.config.mts src/phase710d/capital"
   }
 }
