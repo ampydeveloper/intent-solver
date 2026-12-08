@@ -1,3 +1,4 @@
+import { verifyBaseChain } from "./chain-reader";
 import {
     getAddress,
     type Address
@@ -85,7 +86,7 @@ export async function verifyFactory(
     }
 
     if (
-        await publicClient.getChainId() !==
+        await verifyBaseChain() !==
             SLIPSTREAM_CONFIG.chainId
     ) {
         throw new Error("Wrong blockchain");

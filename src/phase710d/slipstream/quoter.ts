@@ -1,3 +1,4 @@
+import { readHistoricalBlock } from "./block-reader";
 import {
 
     getAddress,
@@ -60,11 +61,7 @@ export async function getSlipstreamQuote(
 
     const input = validateQuoteInput(rawInput);
 
-    const block = await publicClient.getBlock({
-
-        blockNumber: input.blockNumber
-
-    });
+    const block = await readHistoricalBlock(input.blockNumber);
 
     if (!block.hash) {
         throw new Error("Missing historical block hash");
@@ -169,11 +166,7 @@ export async function getSlipstreamQuote(
 
     );
 
-    const finalBlock = await publicClient.getBlock({
-
-        blockNumber: input.blockNumber
-
-    });
+    const finalBlock = await readHistoricalBlock(input.blockNumber);
 
     if (finalBlock.hash !== block.hash) {
         throw new Error("Historical block changed");

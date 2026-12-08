@@ -1,3 +1,4 @@
+import { verifyBaseChain } from "./slipstream/chain-reader";
 import "dotenv/config";
 
 import {
@@ -53,7 +54,7 @@ async function main() {
         );
     }
 
-    if (await publicClient.getChainId() !== 8453) {
+    if (await verifyBaseChain() !== 8453) {
         throw new Error("Wrong chain");
     }
 
