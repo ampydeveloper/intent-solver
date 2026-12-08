@@ -88,6 +88,13 @@
     "phase710d:quote-scan": "tsx src/phase710d/quote-scan.ts",
     "test:phase710dquotes": "vitest run --config vitest.config.mts src/phase710d/slipstream/quote-validation.test.ts",
     "phase710d:bidirectional": "tsx src/phase710d/bidirectional-scan.ts",
-    "test:phase710dquality": "vitest run --config vitest.config.mts src/phase710d/slipstream/quote-quality.test.ts"
+    "test:phase710dquality": "vitest run --config vitest.config.mts src/phase710d/slipstream/quote-quality.test.ts",
+    "phase710d:cycles": "tsx src/phase710d/discover-cycles.ts",
+    "test:phase710dgraph": "vitest run --config vitest.config.mts src/phase710d/routing/graph.test.ts",
+    "phase710d:scan-cycles": "tsx src/phase710d/scan-cycles.ts",
+    "test:phase710devaluator": "vitest run --config vitest.config.mts src/phase710d/routing/evaluator.test.ts",
+    "phase710d:discover-unified": "tsx src/phase710d/discover-unified.ts",
+    "phase710d:unified-cycles": "tsx src/phase710d/discover-unified-cycles.ts",
+    "test:phase710dunified": "vitest run --config vitest.config.mts src/phase710d/unified/graph.test.ts"
   }
 }
