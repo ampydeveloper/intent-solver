@@ -2,7 +2,7 @@
 pragma solidity ^0.8.28;
 
 interface ISlipstreamRouter {
-    struct ExactInputSingleParams {
+    struct SlipstreamExactInputSingleParams {
 
 
         address tokenIn;
@@ -24,5 +24,5 @@ interface ISlipstreamRouter {
 
     function WETH9() external view returns (address);
 
-    function exactInputSingle(ExactInputSingleParams calldata params) external payable returns (uint256 amountOut);
+    function exactInputSingle(SlipstreamExactInputSingleParams calldata params) external payable returns (uint256 amountOut);
 }

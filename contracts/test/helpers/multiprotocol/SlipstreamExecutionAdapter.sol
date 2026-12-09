@@ -50,7 +50,7 @@ library SlipstreamExecutionAdapter {
 
         uint256 reportedOutput = ISlipstreamRouter(router)
             .exactInputSingle(
-                ISlipstreamRouter.ExactInputSingleParams({
+                ISlipstreamRouter.SlipstreamExactInputSingleParams({
                     tokenIn: hop.tokenIn,
                     tokenOut: hop.tokenOut,
                     tickSpacing: hop.tickSpacing,
