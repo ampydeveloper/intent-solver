@@ -15,6 +15,8 @@ import {SlipstreamRouterRegistry} from "./helpers/multiprotocol/SlipstreamRouter
 
 import {AdversarialMultiProtocolRouter as M} from "./mocks/AdversarialMultiProtocolRouter.sol";
 
+import {PoolStateFingerprint} from "./helpers/multiprotocol/PoolStateFingerprint.sol";
+
 contract MultiProtocolAdversarialRouterTest is Test {
     address constant USDC = 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913;
 
@@ -40,6 +42,10 @@ contract MultiProtocolAdversarialRouterTest is Test {
         uint256[] routerInput;
         uint256[] routerOutput;
         uint256[] allowances;
+        uint256[] usdcAllowances;
+        uint256[] wethAllowances;
+        uint256[] aeroAllowances;
+        bytes32[] poolFingerprints;
     }
 
     function setUp() public {
@@ -110,6 +116,10 @@ contract MultiProtocolAdversarialRouterTest is Test {
         s.routerInput = new uint256[](n);
         s.routerOutput = new uint256[](n);
         s.allowances = new uint256[](n);
+        s.usdcAllowances = new uint256[](n);
+        s.wethAllowances = new uint256[](n);
+        s.aeroAllowances = new uint256[](n);
+        s.poolFingerprints = new bytes32[](n);
 
         for (uint256 i; i < n; ++i) {
             T.Hop memory h = p.hops[i];
@@ -125,6 +135,14 @@ contract MultiProtocolAdversarialRouterTest is Test {
             s.routerOutput[i] = IERC20(h.tokenOut).balanceOf(router);
 
             s.allowances[i] = IERC20(h.tokenIn).allowance(target, router);
+
+            s.usdcAllowances[i] = IERC20(USDC).allowance(target, router);
+
+            s.wethAllowances[i] = IERC20(WETH).allowance(target, router);
+
+            s.aeroAllowances[i] = IERC20(AERO).allowance(target, router);
+
+            s.poolFingerprints[i] = PoolStateFingerprint.fingerprint(h);
         }
     }
 
@@ -147,6 +165,14 @@ contract MultiProtocolAdversarialRouterTest is Test {
             assertEq(afterState.routerOutput[i], beforeState.routerOutput[i], "Router output balance changed");
 
             assertEq(afterState.allowances[i], beforeState.allowances[i], "Allowance changed");
+
+            assertEq(afterState.usdcAllowances[i], beforeState.usdcAllowances[i], "USDC allowance changed");
+
+            assertEq(afterState.wethAllowances[i], beforeState.wethAllowances[i], "WETH allowance changed");
+
+            assertEq(afterState.aeroAllowances[i], beforeState.aeroAllowances[i], "AERO allowance changed");
+
+            assertEq(afterState.poolFingerprints[i], beforeState.poolFingerprints[i], "Internal pool state changed");
         }
     }
 
@@ -200,6 +226,9 @@ contract MultiProtocolAdversarialRouterTest is Test {
 
         for (uint256 i; i < p.hops.length; ++i) {
             assertEq(afterState.allowances[i], 0);
+            assertEq(afterState.usdcAllowances[i], 0);
+            assertEq(afterState.wethAllowances[i], 0);
+            assertEq(afterState.aeroAllowances[i], 0);
 
             assertTrue(r.hops[i].fullInputConsumed);
 
@@ -226,7 +255,7 @@ contract MultiProtocolAdversarialRouterTest is Test {
     }
 
     function testUniswapExcessInput() public {
-        rejectAny(F.uniswapToAerodrome(deadline()), 0, M.Mode.EXCESS_INPUT);
+        reject(F.uniswapToAerodrome(deadline()), 0, M.Mode.EXCESS_INPUT, "ERC20: transfer amount exceeds allowance");
     }
 
     function testUniswapMissingOutput() public {
@@ -270,7 +299,7 @@ contract MultiProtocolAdversarialRouterTest is Test {
     }
 
     function testAerodromeExcessInput() public {
-        rejectAny(F.aerodromeToUniswap(deadline()), 0, M.Mode.EXCESS_INPUT);
+        reject(F.aerodromeToUniswap(deadline()), 0, M.Mode.EXCESS_INPUT, "ERC20: transfer amount exceeds allowance");
     }
 
     function testAerodromeMissingOutput() public {
@@ -322,7 +351,7 @@ contract MultiProtocolAdversarialRouterTest is Test {
     }
 
     function testSlipstreamExcessInput() public {
-        rejectAny(F.slipstreamToAerodrome(deadline()), 0, M.Mode.EXCESS_INPUT);
+        reject(F.slipstreamToAerodrome(deadline()), 0, M.Mode.EXCESS_INPUT, "ERC20: transfer amount exceeds allowance");
     }
 
     function testSlipstreamMissingOutput() public {
@@ -391,5 +420,74 @@ contract MultiProtocolAdversarialRouterTest is Test {
 
     function testSlipstreamThirdHopForcedRevertRollback() public {
         reject(F.uniswapAerodromeSlipstream(deadline()), 2, M.Mode.FORCED_REVERT, "Forced router failure");
+    }
+
+    function verifyRetryAfterFailure(T.Plan memory p, uint256 hopIndex) internal {
+        address router = routerFor(p.hops[hopIndex]);
+
+        bytes memory originalCode = router.code;
+
+        assertGt(originalCode.length, 0);
+
+        uint256 originalRouterOutputBalance = IERC20(p.hops[hopIndex].tokenOut).balanceOf(router);
+
+        installMock(p.hops[hopIndex], M.Mode.FORCED_REVERT);
+
+        Snapshot memory beforeState = snapshot(p);
+
+        vm.expectRevert(bytes("Forced router failure"));
+
+        harness.simulateCycle(p);
+
+        assertUnchanged(p, beforeState);
+
+        // Restore the real historical router.
+        vm.etch(router, originalCode);
+
+        // Undo artificial mock funding.
+        deal(p.hops[hopIndex].tokenOut, router, originalRouterOutputBalance);
+
+        assertEq(router.codehash, keccak256(originalCode));
+
+        Snapshot memory retryBefore = snapshot(p);
+
+        T.ReplayResult memory result = harness.simulateCycle(p);
+
+        assertTrue(result.fullInputConsumed);
+        assertTrue(result.quoteMatched);
+
+        assertEq(result.amountOut, p.expectedAmountOut);
+
+        assertEq(result.grossProfit, int256(p.expectedAmountOut) - int256(p.amountIn));
+
+        Snapshot memory retryAfter = snapshot(p);
+
+        assertEq(retryAfter.usdc, retryBefore.usdc - p.amountIn + result.amountOut);
+
+        assertEq(retryAfter.weth, retryBefore.weth);
+
+        assertEq(retryAfter.aero, retryBefore.aero);
+
+        assertEq(retryAfter.nativeBalance, retryBefore.nativeBalance);
+
+        for (uint256 i; i < p.hops.length; ++i) {
+            assertEq(retryAfter.usdcAllowances[i], 0);
+
+            assertEq(retryAfter.wethAllowances[i], 0);
+
+            assertEq(retryAfter.aeroAllowances[i], 0);
+        }
+    }
+
+    function testUniswapRetryAfterFailure() public {
+        verifyRetryAfterFailure(F.uniswapToAerodrome(deadline()), 0);
+    }
+
+    function testAerodromeRetryAfterFailure() public {
+        verifyRetryAfterFailure(F.slipstreamUniswapAerodrome(deadline()), 2);
+    }
+
+    function testSlipstreamRetryAfterFailure() public {
+        verifyRetryAfterFailure(F.uniswapAerodromeSlipstream(deadline()), 2);
     }
 }
