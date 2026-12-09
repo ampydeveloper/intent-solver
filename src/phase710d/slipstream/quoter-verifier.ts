@@ -1,3 +1,4 @@
+import { verifyBaseChain } from "./chain-reader";
 import {
     getAddress
 } from "viem";
@@ -30,7 +31,7 @@ export async function verifyQuoter(
         throw new Error("Invalid historical block");
     }
 
-    if (await publicClient.getChainId() !== 8453) {
+    if (await verifyBaseChain() !== 8453) {
         throw new Error("Wrong blockchain");
     }
 

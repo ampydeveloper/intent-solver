@@ -1,0 +1,2 @@
+CREATE TABLE IF NOT EXISTS p710_market_snapshots (id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, block_number bigint NOT NULL, block_hash text NOT NULL, observed_at timestamptz NOT NULL DEFAULT now(), payload jsonb NOT NULL);
+CREATE TABLE IF NOT EXISTS p710_opportunities (id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, snapshot_id bigint NOT NULL REFERENCES p710_market_snapshots(id), status text NOT NULL CHECK(status IN ('estimate','no_quote')), payload jsonb NOT NULL);
