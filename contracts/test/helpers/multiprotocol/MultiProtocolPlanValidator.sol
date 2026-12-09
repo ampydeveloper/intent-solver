@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.28;
 
+import {Math} from "@openzeppelin/contracts/utils/math/Math.sol";
+
 import {MultiProtocolTypes} from "./MultiProtocolTypes.sol";
 import {HistoricalPoolVerifier} from "./HistoricalPoolVerifier.sol";
 
@@ -62,7 +64,9 @@ library MultiProtocolPlanValidator {
                 "Invalid hop amounts"
             );
 
-            uint256 minimumAllowed = hop.expectedAmountOut - (hop.expectedAmountOut * MAXIMUM_SLIPPAGE_BPS / 10000);
+            uint256 slippageAllowance = Math.mulDiv(hop.expectedAmountOut, MAXIMUM_SLIPPAGE_BPS, 10000);
+
+            uint256 minimumAllowed = hop.expectedAmountOut - slippageAllowance;
 
             require(
                 hop.minAmountOut >= minimumAllowed && hop.minAmountOut <= hop.expectedAmountOut,
